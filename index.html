@@ -6,6 +6,7 @@
   <title>Carsey — Revisão do seu carro em dia, com o plano do manual</title>
   <meta name="description" content="Saiba o que seu carro precisa e quando, com o plano de revisão conferido no manual do fabricante. Foto do carro, lembretes de revisão, IPVA e licenciamento, gastos com notas e Dossiê de Revenda em PDF, com opção de ocultar os valores." />
   <link rel="canonical" href="https://carsey.com.br/" />
+  <meta name="apple-itunes-app" content="app-id=6839799144" />
   <meta name="theme-color" content="#0B3C49" />
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="website" />
@@ -17,10 +18,10 @@
   <meta property="og:image" content="https://carsey.com.br/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Carsey — revisão do seu carro em dia, com o plano do manual. Disponível no Google Play." />
+  <meta property="og:image:alt" content="Carsey — revisão do seu carro em dia, com o plano do manual. Disponível na App Store e no Google Play." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Carsey — Revisão do seu carro em dia, com o plano do manual" />
-  <meta name="twitter:description" content="Plano de revisão conferido no manual, com fonte citada. Disponível no Google Play." />
+  <meta name="twitter:description" content="Plano de revisão conferido no manual, com fonte citada. Disponível na App Store e no Google Play." />
   <meta name="twitter:image" content="https://carsey.com.br/assets/og-image.png" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="./assets/favicon.png" />
@@ -30,8 +31,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
-    {"@type":"Organization","name":"Carsey","url":"https://carsey.com.br/","logo":"https://carsey.com.br/assets/carsey-icon-1024.png","email":"carseyapp@gmail.com","sameAs":["https://instagram.com/carsey_oficial","https://www.youtube.com/@carseybrasil","https://play.google.com/store/apps/details?id=com.carsey.app"]},
-    {"@type":"MobileApplication","name":"Carsey","operatingSystem":"Android","applicationCategory":"LifestyleApplication","inLanguage":"pt-BR","url":"https://play.google.com/store/apps/details?id=com.carsey.app","installUrl":"https://play.google.com/store/apps/details?id=com.carsey.app","description":"App de revisão e manutenção de carros com o plano do manual do fabricante e fonte citada. Disponível no Google Play."}
+    {"@type":"Organization","name":"Carsey","url":"https://carsey.com.br/","logo":"https://carsey.com.br/assets/carsey-icon-1024.png","email":"carseyapp@gmail.com","sameAs":["https://instagram.com/carsey_oficial","https://www.youtube.com/@carseybrasil","https://play.google.com/store/apps/details?id=com.carsey.app","https://apps.apple.com/br/app/id6839799144"]},
+    {"@type":"MobileApplication","name":"Carsey","operatingSystem":"Android, iOS","applicationCategory":"LifestyleApplication","inLanguage":"pt-BR","url":"https://play.google.com/store/apps/details?id=com.carsey.app","installUrl":"https://play.google.com/store/apps/details?id=com.carsey.app","description":"App de revisão e manutenção de carros com o plano do manual do fabricante e fonte citada. Disponível na App Store e no Google Play."}
   ]}
   </script>
   <script>
@@ -89,6 +90,11 @@
     .play-badge{display:inline-flex;align-items:center;line-height:0;transition:transform .15s}
     .play-badge:hover{transform:translateY(-1px)}
     .play-badge img{height:80px;width:auto;display:block}
+    .as-badge{display:inline-flex;align-items:center;line-height:0;padding:13px 0;transition:transform .15s}
+    .as-badge:hover{transform:translateY(-1px)}
+    .as-badge img{height:54px;width:auto;display:block}
+    .web-link{display:block;width:100%;margin-top:6px;font-size:.88rem;opacity:.85;text-decoration:underline;text-underline-offset:3px}
+    .start-web{margin-top:18px;text-align:center;font-size:.9rem;color:var(--s6)}
     .ticks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:rgba(255,255,255,.88);list-style:none}
     .ticks li::before{content:"✓ ";color:#67E8F9;font-weight:800}
     /* phone mockup */
@@ -169,7 +175,7 @@
     .fbot{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.82rem;color:rgba(255,255,255,.6)}
     .flegal{margin-top:10px;font-size:.75rem;color:rgba(255,255,255,.45);max-width:720px}
     @media (max-width:900px){.hero .wrap,.dossie,.cmp,.start-grid{grid-template-columns:1fr}.grid3,.steps,.shots{grid-template-columns:1fr}.strip .wrap{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr 1fr}.nav nav a:not(.cta){display:none}.dossie .phone{margin-top:8px}}
-    @media (max-width:480px){.btn{width:100%;justify-content:center}.play-badge{margin-left:auto;margin-right:auto}#comecar .hd h2 .h-break{display:block}}
+    @media (max-width:480px){.btn{width:100%;justify-content:center}.play-badge,.as-badge{margin-left:auto;margin-right:auto}.web-link{text-align:center}#comecar .hd h2 .h-break{display:block}}
   </style>
 </head>
 <body>
@@ -181,7 +187,7 @@
         <a href="#como-funciona">Como funciona</a>
         <a href="#faq">Dúvidas</a>
         <a href="https://play.google.com/store/apps/details?id=com.carsey.app" class="cta only-android">Baixar na Play</a>
-        <a href="#comecar" class="cta only-ios">Usar no iPhone</a>
+        <a href="https://apps.apple.com/br/app/id6839799144" class="cta only-ios">Baixar na App Store</a>
         <a href="#comecar" class="cta only-desktop hide-android hide-ios">Começar</a>
       </nav>
     </div>
@@ -196,14 +202,11 @@
         <p class="lead">O Carsey mostra o que o seu carro precisa e quando, com o plano de revisão conferido no manual do fabricante. Você coloca a foto do carro, recebe lembretes de revisão, IPVA e licenciamento, registra gastos com notas e recibos e monta o Dossiê de Revenda em PDF, com opção de ocultar os valores.</p>
         <div class="btns">
           <a class="play-badge hide-ios" href="https://play.google.com/store/apps/details?id=com.carsey.app"><img src="./assets/pt-br_badge_web_generic.png" alt="Disponível no Google Play" width="207" height="80" /></a>
-          <a href="#comecar" class="btn btn-o hide-ios">Usar no iPhone / Web</a>
-          <a href="https://app.carsey.com.br/" class="btn btn-w only-ios">Abrir o Carsey no iPhone</a>
-          <a href="#comecar" class="btn btn-o only-ios">Como usar no iPhone</a>
+          <a class="as-badge hide-android" href="https://apps.apple.com/br/app/id6839799144"><img src="./assets/badge-app-store-pt-br.svg" alt="Baixar na App Store" width="162" height="54" /></a>
+          <a href="https://app.carsey.com.br/" class="web-link">ou use pela web</a>
         </div>
         <ul class="ticks">
-          <li class="hide-ios">Disponível no Google Play</li>
-          <li class="hide-ios">Também no iPhone, pela web</li>
-          <li class="only-ios">No iPhone, pela web</li>
+          <li>Na App Store e no Google Play</li>
           <li>Seus dados são seus (LGPD)</li>
         </ul>
       </div>
@@ -283,8 +286,8 @@
   <section class="sec sec-alt" id="comecar">
     <div class="wrap">
       <div class="hd"><div class="eyebrow">Comece agora</div>
-        <h2>Comece no Android <span class="h-break">ou no iPhone</span></h2>
-        <p>No Android, instale pela Google Play. No iPhone e no computador, use pela web.</p>
+        <h2>Baixe no Android <span class="h-break">ou no iPhone</span></h2>
+        <p>O app oficial está na Google Play e na App Store.</p>
       </div>
       <div class="start-grid">
         <article class="start-card start-android">
@@ -293,13 +296,12 @@
           <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.carsey.app"><img src="./assets/pt-br_badge_web_generic.png" alt="Disponível no Google Play" width="207" height="80" /></a>
         </article>
         <article class="start-card start-ios">
-          <h3>No iPhone e no computador</h3>
-          <p class="lead-sm">Use pela web e, no iPhone, adicione à Tela de Início.</p>
-          <a href="https://app.carsey.com.br/" class="btn btn-p">Usar no iPhone / Web</a>
-          <div class="ios-pwa-guide"><strong><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>No iPhone:</strong><ol><li>Abra pelo <strong>Safari</strong> em <a href="https://app.carsey.com.br/">app.carsey.com.br</a>. <span class="ios-tip">Se o link veio do Instagram ou do WhatsApp, abra no Safari primeiro — o navegador interno não mostra “Adicionar à Tela de Início”.</span></li><li>Toque em <strong>Compartilhar</strong> (quadrado com seta).</li><li>Escolha <strong>Adicionar à Tela de Início</strong>.</li></ol></div>
-          <p class="appstore-note">Em breve na App Store — enquanto isso, use pela web com ícone na Tela de Início.</p>
+          <h3>No iPhone</h3>
+          <p class="lead-sm">Instale o app oficial, direto da App Store.</p>
+          <a class="as-badge" href="https://apps.apple.com/br/app/id6839799144"><img src="./assets/badge-app-store-pt-br.svg" alt="Baixar na App Store" width="162" height="54" /></a>
         </article>
       </div>
+      <p class="start-web">No computador? Use pela web em <a href="https://app.carsey.com.br/">app.carsey.com.br</a>.</p>
     </div>
   </section>
 
@@ -307,11 +309,11 @@
     <div class="wrap">
       <div class="hd"><div class="eyebrow">Dúvidas frequentes</div><h2>Perguntas e respostas</h2></div>
       <div class="faq">
-        <details><summary>Onde baixar o Carsey?</summary><p>O app oficial para Android está na <a href="https://play.google.com/store/apps/details?id=com.carsey.app">Google Play</a>. No iPhone e no computador, use a versão web em <a href="https://app.carsey.com.br/">app.carsey.com.br</a>.</p></details>
+        <details><summary>Onde baixar o Carsey?</summary><p>No Android, na <a href="https://play.google.com/store/apps/details?id=com.carsey.app">Google Play</a>. No iPhone, na <a href="https://apps.apple.com/br/app/id6839799144">App Store</a>. No computador, use a versão web em <a href="https://app.carsey.com.br/">app.carsey.com.br</a>.</p></details>
         <details><summary>Meu carro está no Carsey?</summary><p>Já são mais de 1.000 versões de carros vendidos no Brasil, e a lista cresce toda semana. Se o seu ainda não estiver, cadastre no modo básico, com o intervalo de troca de óleo, e fale com a gente para pedirmos a inclusão do modelo.</p></details>
         <details><summary>De onde vem o plano de revisão?</summary><p>Do que o fabricante recomenda para o seu modelo e ano, conferido no manual. O app mostra a fonte, para você saber de onde veio cada recomendação.</p></details>
         <details><summary>O Carsey substitui a concessionária ou o mecânico?</summary><p>Não. Ele te ajuda a se organizar e chegar à oficina sabendo o que pedir. A avaliação do mecânico continua importante, principalmente em itens de segurança. Em caso de dúvida, siga sempre o manual do proprietário do seu veículo.</p></details>
-        <details><summary>Funciona no iPhone?</summary><p>Sim, pela versão web em <a href="https://app.carsey.com.br/">app.carsey.com.br</a>. Abra no Safari e adicione à Tela de Início. Se o link veio do Instagram ou do WhatsApp, abra no Safari primeiro. Em breve também na App Store. No Android, o app está na <a href="https://play.google.com/store/apps/details?id=com.carsey.app">Google Play</a>.</p></details>
+        <details><summary>Funciona no iPhone?</summary><p>Sim. Baixe o Carsey na <a href="https://apps.apple.com/br/app/id6839799144">App Store</a>. Se você já usa o Carsey no Android ou na web, é só entrar com a mesma conta: seus carros e o histórico aparecem no iPhone.</p></details>
         <details><summary>Meus dados estão seguros? Posso apagar tudo?</summary><p>Seus dados são seus. Não vendemos informações e você pode exportar ou excluir sua conta quando quiser, direto no app. A foto do seu carro fica salva na sua conta, em área privada que só você acessa, e é apagada se você excluir a conta. Veja a <a href="https://app.carsey.com.br/privacidade/">Política de Privacidade</a> e <a href="https://app.carsey.com.br/excluir-conta/">como excluir sua conta</a>.</p></details>
       </div>
     </div>
@@ -319,13 +321,11 @@
 
   <section class="final">
     <h2>Seu carro em dia, sem dor de cabeça.</h2>
-    <p class="hide-ios">No Android, baixe na Google Play. No iPhone e no computador, use pela web.</p>
-    <p class="only-ios">Abra o Carsey no iPhone e veja o plano do seu carro hoje.</p>
+    <p>Baixe o Carsey e veja o plano do seu carro hoje.</p>
     <div class="btns">
       <a class="play-badge hide-ios" href="https://play.google.com/store/apps/details?id=com.carsey.app"><img src="./assets/pt-br_badge_web_generic.png" alt="Disponível no Google Play" width="207" height="80" /></a>
-      <a href="https://app.carsey.com.br/" class="btn btn-o hide-ios">Usar no iPhone / Web</a>
-      <a href="https://app.carsey.com.br/" class="btn btn-w only-ios">Abrir o Carsey no iPhone</a>
-      <a href="#comecar" class="btn btn-o only-ios">Como usar no iPhone</a>
+      <a class="as-badge hide-android" href="https://apps.apple.com/br/app/id6839799144"><img src="./assets/badge-app-store-pt-br.svg" alt="Baixar na App Store" width="162" height="54" /></a>
+      <a href="https://app.carsey.com.br/" class="web-link">ou use pela web</a>
     </div>
   </section>
   </main>
@@ -334,12 +334,12 @@
     <div class="wrap">
       <div class="fgrid">
         <div><a href="#topo" class="brand"><img src="./assets/carsey-icon-rounded-transparent.png" alt="" width="34" height="34" /><b>Carsey</b></a><p style="margin-top:10px">Revisão e manutenção do seu carro, com o plano do manual do fabricante.</p></div>
-        <div><h4>Produto</h4><ul><li><a href="#recursos">Recursos</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#comecar">Começar</a></li><li><a href="#faq">Dúvidas</a></li><li class="hide-ios"><a href="https://play.google.com/store/apps/details?id=com.carsey.app">Google Play</a></li></ul></div>
+        <div><h4>Produto</h4><ul><li><a href="#recursos">Recursos</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#comecar">Começar</a></li><li><a href="#faq">Dúvidas</a></li><li class="hide-ios"><a href="https://play.google.com/store/apps/details?id=com.carsey.app">Google Play</a></li><li class="hide-android"><a href="https://apps.apple.com/br/app/id6839799144">App Store</a></li></ul></div>
         <div><h4>Legal</h4><ul><li><a href="https://app.carsey.com.br/privacidade/">Política de Privacidade</a></li><li><a href="https://app.carsey.com.br/termos/">Termos de Uso</a></li><li><a href="https://app.carsey.com.br/excluir-conta/">Excluir conta e dados</a></li></ul></div>
         <div><h4>Contato</h4><ul><li><a href="mailto:carseyapp@gmail.com">carseyapp@gmail.com</a></li><li><a href="https://instagram.com/carsey_oficial" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.youtube.com/@carseybrasil" target="_blank" rel="noopener noreferrer">YouTube</a></li></ul></div>
       </div>
       <div class="fbot"><span>© 2026 Carsey. Todos os direitos reservados.</span><span>Feito no Brasil</span></div>
-      <p class="flegal">Google Play e o logotipo do Google Play são marcas comerciais da Google LLC.</p>
+      <p class="flegal">Google Play e o logotipo do Google Play são marcas comerciais da Google LLC. Apple e o logotipo da Apple são marcas comerciais da Apple Inc., registradas nos EUA e em outros países. App Store é uma marca de serviço da Apple Inc.</p>
     </div>
   </footer>
 </body>
