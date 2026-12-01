@@ -72,7 +72,13 @@
     .nav nav{display:flex;align-items:center;gap:4px}
     .nav nav a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.9rem;font-weight:500;padding:8px 12px;border-radius:8px}
     .nav nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
-    .nav nav a.cta{background:#fff;color:var(--p9);font-weight:700;margin-left:8px}
+    .nav-badges{display:flex;align-items:center;gap:8px;margin-left:8px}
+    .nav-badges .play-badge,.nav-badges .as-badge{flex:none}
+    .nav-badges .play-badge img{height:59px}
+    .nav-badges .as-badge{padding:9px 0}
+    .nav-badges .as-badge img{height:40px}
+    .nav nav a.play-badge,.nav nav a.as-badge{padding:0;background:none;border-radius:0}
+    .nav nav a.play-badge:hover,.nav nav a.as-badge:hover{background:none}
     /* hero */
     .hero{background:radial-gradient(circle at 85% 15%,rgba(20,108,124,.42) 0%,transparent 55%),linear-gradient(155deg,var(--pd) 0%,var(--p9) 52%,var(--p8) 100%);color:#fff;padding:64px 0 80px;overflow:hidden}
     .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
@@ -93,8 +99,8 @@
     .as-badge{display:inline-flex;align-items:center;line-height:0;padding:13px 0;transition:transform .15s}
     .as-badge:hover{transform:translateY(-1px)}
     .as-badge img{height:54px;width:auto;display:block}
-    .web-link{display:block;width:100%;margin-top:6px;font-size:.88rem;opacity:.85;text-decoration:underline;text-underline-offset:3px}
-    .start-web{margin-top:18px;text-align:center;font-size:.9rem;color:var(--s6)}
+    html.plat-ios .btns .as-badge,html.plat-ios .nav-badges .as-badge{order:-1}
+    html.plat-android .btns .play-badge,html.plat-android .nav-badges .play-badge{order:-1}
     .ticks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:rgba(255,255,255,.88);list-style:none}
     .ticks li::before{content:"✓ ";color:#67E8F9;font-weight:800}
     /* phone mockup */
@@ -148,13 +154,6 @@
     .start-card .lead-sm{color:var(--s6);font-size:.95rem;margin-bottom:18px}
     .start-android .play-badge{margin:8px auto 0}
     .start-ios .btn{justify-content:center}
-    .ios-pwa-guide{margin-top:16px;background:var(--s1);border:1px solid var(--s2);border-radius:12px;padding:13px 14px;font-size:.83rem;color:var(--s7);text-align:left;width:100%}
-    .ios-pwa-guide strong{display:inline-flex;align-items:center;gap:6px}
-    .ios-pwa-guide strong svg{width:16px;height:16px;flex:none;color:var(--p8)}
-    .ios-pwa-guide ol{margin-top:6px;padding-left:18px}
-    .ios-pwa-guide li+li{margin-top:4px}
-    .ios-pwa-guide .ios-tip{display:block;margin-top:4px;color:var(--s6)}
-    .appstore-note{margin-top:16px;padding-top:14px;border-top:1px solid var(--s2);font-size:.8rem;color:var(--s6);line-height:1.45;width:100%}
     html.plat-ios .start-ios{order:-1}
     /* faq */
     .faq{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
@@ -174,8 +173,9 @@
     footer a{text-decoration:none;color:rgba(255,255,255,.8)}footer a:hover{color:#fff}
     .fbot{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.82rem;color:rgba(255,255,255,.6)}
     .flegal{margin-top:10px;font-size:.75rem;color:rgba(255,255,255,.45);max-width:720px}
-    @media (max-width:900px){.hero .wrap,.dossie,.cmp,.start-grid{grid-template-columns:1fr}.grid3,.steps,.shots{grid-template-columns:1fr}.strip .wrap{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr 1fr}.nav nav a:not(.cta){display:none}.dossie .phone{margin-top:8px}}
-    @media (max-width:480px){.btn{width:100%;justify-content:center}.play-badge,.as-badge{margin-left:auto;margin-right:auto}.web-link{text-align:center}#comecar .hd h2 .h-break{display:block}}
+    @media (max-width:900px){.hero .wrap,.dossie,.cmp,.start-grid{grid-template-columns:1fr}.grid3,.steps,.shots{grid-template-columns:1fr}.strip .wrap{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr 1fr}.nav .wrap{flex-wrap:wrap;gap:8px 16px}.nav nav a:not(.play-badge):not(.as-badge){display:none}.nav-badges{width:100%;justify-content:center;margin:0}.hero{padding:36px 0 48px}.lead{margin-bottom:20px}.btns{justify-content:center}.dossie .phone{margin-top:8px}}
+    @media (max-width:480px){.btn{width:100%;justify-content:center}.hero{padding:24px 0 36px}.hero h1{margin-bottom:12px}.lead{margin-bottom:16px;font-size:1.02rem}.pill{margin-bottom:12px}.btns{gap:6px;margin-bottom:18px;flex-wrap:nowrap;justify-content:center}.play-badge img{height:58px}.as-badge{padding:9px 0}.as-badge img{height:40px}#comecar .hd h2 .h-break{display:block}.final{padding:56px 16px}}
+    @media (max-width:360px){.nav .wrap{padding-top:8px;padding-bottom:8px;gap:4px 12px}.hero{padding:16px 0 28px}.hero h1{font-size:1.75rem;margin-bottom:8px}.lead{margin-bottom:12px;font-size:.95rem}.pill{margin-bottom:8px}.btns{gap:4px;margin-bottom:14px}.play-badge img{height:54px}.as-badge{padding:8px 0}.as-badge img{height:40px}.wrap{padding:0 16px}}
   </style>
 </head>
 <body>
@@ -186,9 +186,10 @@
         <a href="#recursos">Recursos</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="#faq">Dúvidas</a>
-        <a href="https://play.google.com/store/apps/details?id=com.carsey.app" class="cta only-android">Baixar na Play</a>
-        <a href="https://apps.apple.com/br/app/id6839799144" class="cta only-ios">Baixar na App Store</a>
-        <a href="#comecar" class="cta only-desktop hide-android hide-ios">Começar</a>
+        <span class="nav-badges">
+          <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.carsey.app"><img src="./assets/pt-br_badge_web_generic.png" alt="Disponível no Google Play" width="153" height="59" /></a>
+          <a class="as-badge" href="https://apps.apple.com/br/app/id6839799144"><img src="./assets/badge-app-store-pt-br.svg" alt="Baixar na App Store" width="120" height="40" /></a>
+        </span>
       </nav>
     </div>
   </header>
@@ -201,9 +202,8 @@
         <h1>Revisão do seu carro em dia, <span>sem achismo.</span></h1>
         <p class="lead">O Carsey mostra o que o seu carro precisa e quando, com o plano de revisão conferido no manual do fabricante. Você coloca a foto do carro, recebe lembretes de revisão, IPVA e licenciamento, registra gastos com notas e recibos e monta o Dossiê de Revenda em PDF, com opção de ocultar os valores.</p>
         <div class="btns">
-          <a class="play-badge hide-ios" href="https://play.google.com/store/apps/details?id=com.carsey.app"><img src="./assets/pt-br_badge_web_generic.png" alt="Disponível no Google Play" width="207" height="80" /></a>
-          <a class="as-badge hide-android" href="https://apps.apple.com/br/app/id6839799144"><img src="./assets/badge-app-store-pt-br.svg" alt="Baixar na App Store" width="162" height="54" /></a>
-          <a href="https://app.carsey.com.br/" class="web-link">ou use pela web</a>
+          <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.carsey.app"><img src="./assets/pt-br_badge_web_generic.png" alt="Disponível no Google Play" width="207" height="80" /></a>
+          <a class="as-badge" href="https://apps.apple.com/br/app/id6839799144"><img src="./assets/badge-app-store-pt-br.svg" alt="Baixar na App Store" width="162" height="54" /></a>
         </div>
         <ul class="ticks">
           <li>Na App Store e no Google Play</li>
@@ -301,7 +301,6 @@
           <a class="as-badge" href="https://apps.apple.com/br/app/id6839799144"><img src="./assets/badge-app-store-pt-br.svg" alt="Baixar na App Store" width="162" height="54" /></a>
         </article>
       </div>
-      <p class="start-web">No computador? Use pela web em <a href="https://app.carsey.com.br/">app.carsey.com.br</a>.</p>
     </div>
   </section>
 
@@ -309,23 +308,22 @@
     <div class="wrap">
       <div class="hd"><div class="eyebrow">Dúvidas frequentes</div><h2>Perguntas e respostas</h2></div>
       <div class="faq">
-        <details><summary>Onde baixar o Carsey?</summary><p>No Android, na <a href="https://play.google.com/store/apps/details?id=com.carsey.app">Google Play</a>. No iPhone, na <a href="https://apps.apple.com/br/app/id6839799144">App Store</a>. No computador, use a versão web em <a href="https://app.carsey.com.br/">app.carsey.com.br</a>.</p></details>
+        <details><summary>Onde baixar o Carsey?</summary><p>No Android, na <a href="https://play.google.com/store/apps/details?id=com.carsey.app">Google Play</a>. No iPhone, na <a href="https://apps.apple.com/br/app/id6839799144">App Store</a>.</p></details>
         <details><summary>Meu carro está no Carsey?</summary><p>Já são mais de 1.000 versões de carros vendidos no Brasil, e a lista cresce toda semana. Se o seu ainda não estiver, cadastre no modo básico, com o intervalo de troca de óleo, e fale com a gente para pedirmos a inclusão do modelo.</p></details>
         <details><summary>De onde vem o plano de revisão?</summary><p>Do que o fabricante recomenda para o seu modelo e ano, conferido no manual. O app mostra a fonte, para você saber de onde veio cada recomendação.</p></details>
         <details><summary>O Carsey substitui a concessionária ou o mecânico?</summary><p>Não. Ele te ajuda a se organizar e chegar à oficina sabendo o que pedir. A avaliação do mecânico continua importante, principalmente em itens de segurança. Em caso de dúvida, siga sempre o manual do proprietário do seu veículo.</p></details>
-        <details><summary>Funciona no iPhone?</summary><p>Sim. Baixe o Carsey na <a href="https://apps.apple.com/br/app/id6839799144">App Store</a>. Se você já usa o Carsey no Android ou na web, é só entrar com a mesma conta: seus carros e o histórico aparecem no iPhone.</p></details>
+        <details><summary>Funciona no iPhone?</summary><p>Sim. Baixe o Carsey na <a href="https://apps.apple.com/br/app/id6839799144">App Store</a>. Se você já usa o Carsey no Android, é só entrar com a mesma conta: seus carros e o histórico aparecem no iPhone.</p></details>
         <details><summary>Meus dados estão seguros? Posso apagar tudo?</summary><p>Seus dados são seus. Não vendemos informações e você pode exportar ou excluir sua conta quando quiser, direto no app. A foto do seu carro fica salva na sua conta, em área privada que só você acessa, e é apagada se você excluir a conta. Veja a <a href="https://app.carsey.com.br/privacidade/">Política de Privacidade</a> e <a href="https://app.carsey.com.br/excluir-conta/">como excluir sua conta</a>.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="final">
-    <h2>Seu carro em dia, sem dor de cabeça.</h2>
-    <p>Baixe o Carsey e veja o plano do seu carro hoje.</p>
+  <section class="final" id="baixar">
+    <h2>Baixe grátis</h2>
+    <p>Seu carro em dia, sem dor de cabeça. Disponível na App Store e no Google Play.</p>
     <div class="btns">
-      <a class="play-badge hide-ios" href="https://play.google.com/store/apps/details?id=com.carsey.app"><img src="./assets/pt-br_badge_web_generic.png" alt="Disponível no Google Play" width="207" height="80" /></a>
-      <a class="as-badge hide-android" href="https://apps.apple.com/br/app/id6839799144"><img src="./assets/badge-app-store-pt-br.svg" alt="Baixar na App Store" width="162" height="54" /></a>
-      <a href="https://app.carsey.com.br/" class="web-link">ou use pela web</a>
+      <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.carsey.app"><img src="./assets/pt-br_badge_web_generic.png" alt="Disponível no Google Play" width="207" height="80" /></a>
+      <a class="as-badge" href="https://apps.apple.com/br/app/id6839799144"><img src="./assets/badge-app-store-pt-br.svg" alt="Baixar na App Store" width="162" height="54" /></a>
     </div>
   </section>
   </main>
@@ -334,7 +332,7 @@
     <div class="wrap">
       <div class="fgrid">
         <div><a href="#topo" class="brand"><img src="./assets/carsey-icon-rounded-transparent.png" alt="" width="34" height="34" /><b>Carsey</b></a><p style="margin-top:10px">Revisão e manutenção do seu carro, com o plano do manual do fabricante.</p></div>
-        <div><h4>Produto</h4><ul><li><a href="#recursos">Recursos</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#comecar">Começar</a></li><li><a href="#faq">Dúvidas</a></li><li class="hide-ios"><a href="https://play.google.com/store/apps/details?id=com.carsey.app">Google Play</a></li><li class="hide-android"><a href="https://apps.apple.com/br/app/id6839799144">App Store</a></li></ul></div>
+        <div><h4>Produto</h4><ul><li><a href="#recursos">Recursos</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#comecar">Começar</a></li><li><a href="#faq">Dúvidas</a></li><li><a href="https://play.google.com/store/apps/details?id=com.carsey.app">Google Play</a></li><li><a href="https://apps.apple.com/br/app/id6839799144">App Store</a></li></ul></div>
         <div><h4>Legal</h4><ul><li><a href="https://app.carsey.com.br/privacidade/">Política de Privacidade</a></li><li><a href="https://app.carsey.com.br/termos/">Termos de Uso</a></li><li><a href="https://app.carsey.com.br/excluir-conta/">Excluir conta e dados</a></li></ul></div>
         <div><h4>Contato</h4><ul><li><a href="mailto:carseyapp@gmail.com">carseyapp@gmail.com</a></li><li><a href="https://instagram.com/carsey_oficial" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.youtube.com/@carseybrasil" target="_blank" rel="noopener noreferrer">YouTube</a></li></ul></div>
       </div>
