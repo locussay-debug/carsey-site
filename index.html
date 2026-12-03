@@ -42,6 +42,7 @@
       if (/Android/i.test(ua)) plat = 'android';
       else if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) plat = 'ios';
       document.documentElement.classList.add('plat-' + plat);
+      if ('IntersectionObserver' in window) document.documentElement.classList.add('js-sticky-badges');
     })();
   </script>
   <style>
@@ -79,6 +80,9 @@
     .nav-badges .as-badge img{height:40px}
     .nav nav a.play-badge,.nav nav a.as-badge{padding:0;background:none;border-radius:0}
     .nav nav a.play-badge:hover,.nav nav a.as-badge:hover{background:none}
+    html.js-sticky-badges .nav-badges{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s linear .3s}
+    html.js-sticky-badges.nav-badges-visible .nav-badges{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s ease,visibility 0s linear 0s}
+    @media (prefers-reduced-motion:reduce){html.js-sticky-badges .nav-badges{transition:none}}
     /* hero */
     .hero{background:radial-gradient(circle at 85% 15%,rgba(20,108,124,.42) 0%,transparent 55%),linear-gradient(155deg,var(--pd) 0%,var(--p9) 52%,var(--p8) 100%);color:#fff;padding:64px 0 80px;overflow:hidden}
     .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
@@ -173,9 +177,9 @@
     footer a{text-decoration:none;color:rgba(255,255,255,.8)}footer a:hover{color:#fff}
     .fbot{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.82rem;color:rgba(255,255,255,.6)}
     .flegal{margin-top:10px;font-size:.75rem;color:rgba(255,255,255,.45);max-width:720px}
-    @media (max-width:900px){.hero .wrap,.dossie,.cmp,.start-grid{grid-template-columns:1fr}.grid3,.steps,.shots{grid-template-columns:1fr}.strip .wrap{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr 1fr}.nav .wrap{flex-wrap:wrap;gap:8px 16px}.nav nav a:not(.play-badge):not(.as-badge){display:none}.nav-badges{width:100%;justify-content:center;margin:0}.hero{padding:36px 0 48px}.lead{margin-bottom:20px}.btns{justify-content:center}.dossie .phone{margin-top:8px}}
-    @media (max-width:480px){.btn{width:100%;justify-content:center}.hero{padding:24px 0 36px}.hero h1{margin-bottom:12px}.lead{margin-bottom:16px;font-size:1.02rem}.pill{margin-bottom:12px}.btns{gap:6px;margin-bottom:18px;flex-wrap:nowrap;justify-content:center}.play-badge img{height:58px}.as-badge{padding:9px 0}.as-badge img{height:40px}#comecar .hd h2 .h-break{display:block}.final{padding:56px 16px}}
-    @media (max-width:360px){.nav .wrap{padding-top:8px;padding-bottom:8px;gap:4px 12px}.hero{padding:16px 0 28px}.hero h1{font-size:1.75rem;margin-bottom:8px}.lead{margin-bottom:12px;font-size:.95rem}.pill{margin-bottom:8px}.btns{gap:4px;margin-bottom:14px}.play-badge img{height:54px}.as-badge{padding:8px 0}.as-badge img{height:40px}.wrap{padding:0 16px}}
+    @media (max-width:900px){.hero .wrap,.dossie,.cmp,.start-grid{grid-template-columns:1fr}.grid3,.steps,.shots{grid-template-columns:1fr}.strip .wrap{grid-template-columns:repeat(2,1fr)}.fgrid{grid-template-columns:1fr 1fr}.nav .wrap{flex-wrap:nowrap;gap:8px 16px}.nav nav a:not(.play-badge):not(.as-badge){display:none}.nav-badges{width:auto;margin-left:auto;justify-content:flex-end}.hero{padding:36px 0 48px}.lead{margin-bottom:20px}.btns{justify-content:center}.dossie .phone{margin-top:8px}}
+    @media (max-width:480px){.nav-badges{gap:6px}.nav-badges .play-badge img{height:36px}.nav-badges .as-badge{padding:0}.nav-badges .as-badge img{height:36px}.btn{width:100%;justify-content:center}.hero{padding:24px 0 36px}.hero h1{margin-bottom:12px}.lead{margin-bottom:16px;font-size:1.02rem}.pill{margin-bottom:12px}.btns{gap:6px;margin-bottom:18px;flex-wrap:nowrap;justify-content:center}.play-badge img{height:58px}.as-badge{padding:9px 0}.as-badge img{height:40px}#comecar .hd h2 .h-break{display:block}.final{padding:56px 16px}}
+    @media (max-width:360px){.nav .wrap{padding-top:8px;padding-bottom:8px;gap:4px 12px}.nav-badges{gap:4px}.nav-badges .play-badge img{height:32px}.nav-badges .as-badge img{height:32px}.hero{padding:16px 0 28px}.hero h1{font-size:1.75rem;margin-bottom:8px}.lead{margin-bottom:12px;font-size:.95rem}.pill{margin-bottom:8px}.btns{gap:4px;margin-bottom:14px}.play-badge img{height:54px}.as-badge{padding:8px 0}.as-badge img{height:40px}.wrap{padding:0 16px}}
   </style>
 </head>
 <body>
@@ -340,5 +344,28 @@
       <p class="flegal">Google Play e o logotipo do Google Play são marcas comerciais da Google LLC. Apple e o logotipo da Apple são marcas comerciais da Apple Inc., registradas nos EUA e em outros países. App Store é uma marca de serviço da Apple Inc.</p>
     </div>
   </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      if (!root.classList.contains('js-sticky-badges')) return;
+      var heroBtns = document.querySelector('.hero .btns');
+      var header = document.querySelector('.nav');
+      if (!heroBtns) {
+        root.classList.add('nav-badges-visible');
+        return;
+      }
+      var observer;
+      function observe() {
+        if (observer) observer.disconnect();
+        var top = header ? Math.round(header.getBoundingClientRect().height) : 0;
+        observer = new IntersectionObserver(function (entries) {
+          root.classList.toggle('nav-badges-visible', !entries[0].isIntersecting);
+        }, { root: null, rootMargin: '-' + top + 'px 0px 0px 0px', threshold: 0 });
+        observer.observe(heroBtns);
+      }
+      observe();
+      window.addEventListener('resize', observe);
+    })();
+  </script>
 </body>
 </html>
